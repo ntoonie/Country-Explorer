@@ -1,0 +1,26 @@
+<%- include("partials/header.ejs") %>
+
+            <main class="px-3 text-center mt-5">
+                <h1>Where in the World?</h1>
+                <div class="d-flex justify-content-center">
+                    <p class="text-center mt-3 mb-3" style="max-width: 800px;">
+                        🌍 Country Explorer lets you search and discover detailed information about countries around the world. 
+                        Powered by the REST Countries API, it provides quick access to data such as official names, capitals, 
+                        regions, populations, flags, and more — all in one simple interface.
+                    </p>
+                </div>
+                <form action="/search" id="form" class="form" method="POST">
+                    <input 
+                        type="text"
+                        class="form-control lead mx-auto mt-3 mb-3"
+                        id="country"
+                        name="country"
+                        placeholder="Enter the country you want to know..."
+                        required
+                        style="max-width: 1000px; width: 30%;"
+                    />
+                    <p class="lead"><button type="search" class="btn btn-lg btn-light fw-bold border-white bg-white">Search</button></p>
+                </form>
+
+            </main>
+<%- include("partials/footer.ejs") %>

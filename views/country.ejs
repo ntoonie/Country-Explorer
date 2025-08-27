@@ -1,0 +1,73 @@
+<%- include("partials/header.ejs") %>
+
+<div class="container my-1">
+    <div class="p-5 text-center bg-body-tertiary rounded-3">
+        <img src="<%= flagSvg %>" alt="Flag of <%= countryName %>" width="100" height="70"> 
+        <h1 class="text-body-emphasis"><%= commonName %></h1>
+        <p class="lead col-lg-8 mx-auto fs-5"><%= countryName %>, commonly known as <%= commonName %>, has its capital city in <%= capital %>. With a total population of <%= population %>, it is part of the <%= continent %> continent, specifically within the <%= subregion %> subregion.</p>
+    </div>
+</div>
+
+<div class="container my-1">
+    <div class="p-5 text-center bg-body-tertiary rounded-3">
+        <div class="row featurette mt-4 mb-3">
+            <div class="col-md-7 text-center mx-auto">
+                <h2 class="featurette-heading fw-normal lh-1">What to know about <%= countryName %> <span class="text-body-secondary">It’ll blow your mind.</span></h2>
+                <p class="lead">   Its capital city is <%= capital %>, serving as the political and cultural center of the nation. 
+                                   The country’s official currency is the <%= nameCurrency %> (<%= symbolCurrency %>), which plays a vital role in its economy and daily trade. 
+                                   Proudly represented by its national flag which stands as a symbol of its sovereignty and heritage. </p>
+        </div>
+        <div class="col-md-5">
+            <img src="<%= flagPng %>" alt="Flag of <%= countryName %>" width="400" height="300">
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="container my-1">
+    <div class="p-5 text-center bg-body-tertiary rounded-3">
+            <div class="row featurette">
+            <div class="col-md-7 order-md-2 text-center mx-auto">
+                <h2 class="featurette-heading fw-normal lh-1">Explore it's Geography. <span class="text-body-secondary">See for yourself.</span></h2>
+                <p class="lead ">It's strategic placement has shaped its culture, history, and global connections. The country observes the <%= timeZones %> time zones, influencing its international communications and economic activities. 
+                                The people, known as <%= demonyms %>, are recognized for their cultural diversity and traditions. 
+                                Major languages spoken include <%= languages %>, reflecting both national identity and international accessibility. </p>
+            </div>
+        <div class="col-md-5 order-md-1">
+           <div id="map" style="width: 400px; height: 300px;">
+             <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+            <script>
+                const latlng = JSON.parse('<%- JSON.stringify(latlng || [0,0]) %>');
+                console.log("Coords from server:", latlng);
+                const map = L.map('map').setView(latlng, 5);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '© OpenStreetMap contributors'
+                }).addTo(map);
+                L.marker(latlng).addTo(map)
+                .bindPopup("Country location")
+                .openPopup();
+            </script>
+           </div>
+        </div>
+    </div>
+</div>
+</div>
+
+<div class="container my-1">
+    <div class="p-5 text-center bg-body-tertiary rounded-3">
+         <p class="lead">Do you want to know more about this country?</p>
+        <div class="d-inline-flex gap-2 mb-5">
+            <button class="d-inline-flex align-items-center btn btn-primary btn-lg px-4 rounded-pill" type="button"  target="_blank" onclick="window.location.href='https://en.wikipedia.org/wiki/<%= encodeURIComponent(commonName) %>'">
+                I'm curious
+                <img src="<%= flagSvg %>" alt="Flag of <%= countryName %>" width="35" height="35" class="ms-2"> 
+            </button>
+            <form action="/submit" method ="POST">
+            <button class="btn btn-outline-secondary btn-lg px-4 rounded-pill" type="submit">
+                Previous Page
+            </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<%- include("partials/footer.ejs") %>
